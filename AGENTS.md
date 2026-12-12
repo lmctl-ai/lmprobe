@@ -9,6 +9,7 @@ Start at [durable-memory/commands/index.md](durable-memory/commands/index.md) fo
 ```repo-map
 repo: lmctl-ai/lmprobe
 depends_on: lmctl-ai/lmcode-rust # Native host protocol and invocation runtime
+fork_of: ast-grep/ast-grep
 publishes_to: npm:@lmctl-ai/lmprobe, url:lmctl.com/lmprobe # CLI distribution and public manual
 ```
 
