@@ -4,6 +4,14 @@ High-performance AST-aware structural search, Git inspection, live text editing,
 
 Start at [durable-memory/commands/index.md](durable-memory/commands/index.md) for command contracts, options, entry points, and focused tests. [durable-memory/index.md](durable-memory/index.md) links cross-command design chapters; implementation takes precedence over stale notes.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmprobe
+depends_on: lmctl-ai/lmcode-rust # Native host protocol and invocation runtime
+publishes_to: npm:@lmctl-ai/lmprobe, url:lmctl.com/lmprobe # CLI distribution and public manual
+```
+
 ## External resources (optional)
 
 | Resource | Where | Why |
