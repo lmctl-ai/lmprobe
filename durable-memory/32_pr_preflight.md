@@ -14,6 +14,8 @@ duplicate an open PR, an open issue, or a recently closed PR. Command reference:
 | 4 | Scheduled multi-repository sync (the "ETL cron") | not built; callers loop over `sync` |
 | 5 | Parquet or SQLite store if JSON snapshots get slow | not needed at 300 items per repo |
 
+Phases 2 to 4 are tracked in issue 1 of this repository.
+
 ## Data flow
 
 `sync` is the only network step. Three `gh api` list calls per repository, one page of 100 each,
