@@ -1383,6 +1383,11 @@ enum Commands {
     #[clap(long, conflicts_with = "tests_only")]
     exclude_tests: bool,
   },
+  /// Check a proposed pull request against cached issues and PRs for duplicates.
+  #[command(
+    after_help = "Example:\n  lmprobe pr-preflight check owner/repo --title 'Fix crash on empty input' --diff fix.patch --json\n\nRun pr-preflight sync first (needs the gh CLI); check, lock, unlock and status are local only."
+  )]
+  PrPreflight(crate::preflight_command::PreflightArgs),
   /// Show GitHub pull request checks, reviews, and comments.
   #[command(
     after_help = "Example:\n  lmprobe pr-triage https://github.com/owner/repo/pull/123\n\nRequires the gh CLI with access to the repository."
@@ -2252,6 +2257,7 @@ pub fn run() -> Result<()> {
       }
       let mut inputs: Vec<PathBuf> = match &cli.command {
         Commands::Aws(args) => crate::aws_command::input_paths(args),
+        Commands::PrPreflight(args) => crate::preflight_command::input_paths(args),
         Commands::Query {
           query, vars_file, ..
         } => vars_file
@@ -3586,6 +3592,21 @@ fn run_invocation(cli: Cli) -> Result<()> {
         stdout_line(&serde_json::to_string_pretty(r).unwrap())
       });
       ("aws", status, warnings)
+    }
+    Commands::PrPreflight(args) => {
+      if workspace_ctx.is_some() {
+        return Err(crate::error::anyhow!(
+          "PREFLIGHT_WORKSPACE_UNSUPPORTED: pr-preflight does not use filesystem workspaces"
+        ));
+      }
+      let res = crate::preflight_command::run(&args)?;
+      let status: ExitStatus = serde_json::from_value(res["exit_status"].clone())?;
+      let warnings: Vec<crate::schema::Diagnostic> =
+        serde_json::from_value(res["warnings"].clone())?;
+      render_by_format(&res, format, "pr_preflight", |r| {
+        stdout_line(&serde_json::to_string_pretty(r).unwrap())
+      });
+      ("pr_preflight", status, warnings)
     }
     Commands::Git(args) => {
       if workspace_ctx.is_some() {

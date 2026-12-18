@@ -23,6 +23,7 @@ Commands:
   overrides            Find declarations marked as overriding a method
   exports              Find exports of a symbol
   impact               Walk callers or callees to estimate change impact
+  pr-preflight         Check a proposed pull request against cached issues and PRs for duplicates
   pr-triage            Show GitHub pull request checks, reviews, and comments
   context              Gather a symbol's definition, calls, imports, and history
   history              Explore Git blame, commits, churn, and symbol history

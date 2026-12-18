@@ -14,7 +14,7 @@ parameter metadata are in `operations.json`, generated from the clap tree and
   `LMCODE_RETURN` frame. `--first` and `--last` select the invocation result
   range for multi-program calls.
 
-The host exports 63 functions named `probe_<operation>` alongside the built-in
+The host exports 68 functions named `probe_<operation>` alongside the built-in
 `lmcode_std_v3` catalog (226 signatures, including standard REST and stateless
 CLI interfaces `RestGet`..`RestOptions`, `RestHandler`, `CliCommand`,
 `CliOption`, `rest_config`, `rest_route`, `rest_serve`, and `rest_cli`). Each

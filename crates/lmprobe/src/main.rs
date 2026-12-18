@@ -50,6 +50,7 @@ mod edit_command;
 mod git_command;
 mod lmcode;
 mod output;
+mod preflight_command;
 mod program_output;
 mod text_edit;
 mod workspace;

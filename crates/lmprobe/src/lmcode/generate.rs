@@ -478,7 +478,7 @@ mod tests {
   fn shipped_overlay_maps_every_command_and_has_unique_operation_names() {
     let overlay = super::super::overlay::parse(super::super::overlay::OVERLAY_TOML).unwrap();
     let planned = plans(&crate::cli::command(), &overlay).unwrap();
-    assert_eq!(planned.len(), 63);
+    assert_eq!(planned.len(), 68);
     let mut names: Vec<_> = planned.iter().map(|p| p.name.as_str()).collect();
     names.sort_unstable();
     names.dedup();

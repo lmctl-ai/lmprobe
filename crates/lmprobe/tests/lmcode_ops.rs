@@ -140,6 +140,32 @@ fn table() -> Vec<(&'static str, Value, Mode)> {
       json!({"service": "sts", "operation": "get-caller-identity"}),
       Aws,
     ),
+    // pr-preflight keeps its cache under .git here so other rows never see it.
+    (
+      "pr_preflight_sync",
+      json!({"repo": "example/repo", "cacheDir": ".git/pf-empty"}),
+      Offline("COMMAND_FAILED", "GITHUB_CLI_FAILED"),
+    ),
+    (
+      "pr_preflight_check",
+      json!({"repo": "example/repo", "title": "Fix crash", "cacheDir": ".git/pf-empty"}),
+      Offline("COMMAND_FAILED", "PREFLIGHT_CACHE_MISSING"),
+    ),
+    (
+      "pr_preflight_lock",
+      json!({"repo": "example/repo", "pr": "https://github.com/example/repo/pull/1", "cacheDir": ".git/pf-lock"}),
+      Read,
+    ),
+    (
+      "pr_preflight_unlock",
+      json!({"repo": "example/repo", "cacheDir": ".git/pf-empty"}),
+      Read,
+    ),
+    (
+      "pr_preflight_status",
+      json!({"cacheDir": ".git/pf-empty"}),
+      Read,
+    ),
     (
       "edit_preview",
       json!({"pattern": "hello", "replacement": "bye", "files": ["notes.txt"]}),

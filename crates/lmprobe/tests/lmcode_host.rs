@@ -22,7 +22,7 @@ fn lmcode_schema_and_signatures_publish_the_native_host_contract() {
   let document: serde_json::Value = serde_json::from_slice(&schema.stdout).expect("schema JSON");
   assert_eq!(document["dsl.schema"], 2);
   let functions = document["functions"].as_object().unwrap();
-  assert_eq!(functions.len(), 63);
+  assert_eq!(functions.len(), 68);
   assert!(functions.get("probe_git_status").is_some());
   assert!(functions.get("probe_search_symbols").is_some());
   assert!(
@@ -60,7 +60,7 @@ fn lmcode_schema_and_signatures_publish_the_native_host_contract() {
       .lines()
       .filter(|line| line.starts_with("fn probe_"))
       .count(),
-    63
+    68
   );
   assert!(text
     .lines()

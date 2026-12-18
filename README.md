@@ -70,7 +70,7 @@ JSON parameters, pagination, output selection, and the supported operation catal
 
 ## lmcode host
 
-lmprobe exposes its 63 operation library as an lmcode host. Inspect the host
+lmprobe exposes its 68 operation library as an lmcode host. Inspect the host
 contract with `lmprobe --lmcode-schema --json` or print its function signatures
 with `lmprobe --lmcode-signatures`. Programs invoke `probe_<operation>` functions
 with one JSON string argument; use `json_parse` to turn the returned operation

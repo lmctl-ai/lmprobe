@@ -338,6 +338,39 @@ command = "aws query"
 access = "read"
 common_options = false
 
+# --- pr-preflight (read: sync and lock/unlock only touch lmprobe's own cache directory,
+# like the history cache; nothing in a working tree or on GitHub is modified)
+
+[[op]]
+name = "pr_preflight_sync"
+command = "pr-preflight sync"
+access = "read"
+common_options = false
+
+[[op]]
+name = "pr_preflight_check"
+command = "pr-preflight check"
+access = "read"
+common_options = false
+
+[[op]]
+name = "pr_preflight_lock"
+command = "pr-preflight lock"
+access = "read"
+common_options = false
+
+[[op]]
+name = "pr_preflight_unlock"
+command = "pr-preflight unlock"
+access = "read"
+common_options = false
+
+[[op]]
+name = "pr_preflight_status"
+command = "pr-preflight status"
+access = "read"
+common_options = false
+
 # --- previews (read) and their applying write ops ----------------------------------------
 
 [[op]]

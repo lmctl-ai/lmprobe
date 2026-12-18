@@ -29,6 +29,8 @@ canonical checkout and local installation procedure.
 [30_publishing_diagnostics.md](30_publishing_diagnostics.md), and
 [historical/design-evolution.md](historical/design-evolution.md) preserve reusable
 technical lessons with synthetic examples and current-contract references.
+[32_pr_preflight.md](32_pr_preflight.md) is the design of the PR duplicate pre-flight
+(`pr-preflight`): cache sync, check tiers, lock, and the deferred semantic phases.
 [github-search.md](github-search.md) records native `gh search --json` recipes,
 field selection, query argument behavior, and the boundary with lmprobe envelopes.
 [commands/aws.md](commands/aws.md) documents the exact read-only AWS catalog;

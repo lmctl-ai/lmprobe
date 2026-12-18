@@ -31,6 +31,7 @@ manifest, dry behavior and result frames.
 | [overrides](overrides.md) | Find declarations marked as overriding a method. |
 | [exports](exports.md) | Find exports of a symbol. |
 | [impact](impact.md) | Walk callers or callees to estimate change impact. |
+| [pr-preflight](pr-preflight.md) | Check a proposed pull request against cached issues and PRs for duplicates. |
 | [pr-triage](pr-triage.md) | Show GitHub pull request checks, reviews, and comments. |
 | [context](context.md) | Gather a symbol's definition, calls, imports, and history. |
 | [history](history.md) | Explore Git blame, commits, churn, and symbol history. |
@@ -56,6 +57,11 @@ manifest, dry behavior and result frames.
 | [callsites](callsites.md) | Extract Python call arguments for a callee. |
 | [serve](serve.md) | Start the optional GraphQL HTTP server. |
 | [query](query.md) | Run a GraphQL document or recipe in-process. |
+| [pr-preflight sync](pr-preflight-sync.md) | Fetch a repository's open issues, open PRs and recently closed PRs into the local cache. |
+| [pr-preflight check](pr-preflight-check.md) | Compare a proposed change against the cache; makes no network calls. |
+| [pr-preflight lock](pr-preflight-lock.md) | Mark a repository as locked by a submitted PR; check reports locked until it resolves. |
+| [pr-preflight unlock](pr-preflight-unlock.md) | Remove a repository lock by hand. |
+| [pr-preflight status](pr-preflight-status.md) | Show cache age, item counts and lock state for one or all cached repositories. |
 | [history blame](history-blame.md) | Show logic-changing commits for a symbol or source line. |
 | [history introduced](history-introduced.md) | Find the first AST appearance of a symbol. |
 | [history commit](history-commit.md) | Find commits by message or code pattern. |

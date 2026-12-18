@@ -5687,6 +5687,193 @@
       "dangerous": false
     },
     {
+      "name": "pr_preflight_sync",
+      "description": "Fetch a repository's open issues, open PRs and recently closed PRs into the local cache",
+      "access": "read",
+      "params": [
+        {
+          "name": "maxPrFiles",
+          "type": "number",
+          "occurs": "?",
+          "description": "Fetch changed files for at most this many open PRs (one request each, newest first)"
+        },
+        {
+          "name": "closedPrFiles",
+          "type": "number",
+          "occurs": "?",
+          "description": "Fetch changed files for at most this many recently closed PRs"
+        },
+        {
+          "name": "cacheDir",
+          "type": "string",
+          "occurs": "?",
+          "description": "Cache root (default: $LMPROBE_PREFLIGHT_DIR, else the XDG cache under lmprobe/pr-preflight)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "occurs": "1",
+          "positional": true,
+          "description": "Repository as owner/repo or a github.com URL"
+        }
+      ],
+      "return_type": "Json",
+      "host_function": "probe_pr_preflight_sync",
+      "dangerous": false
+    },
+    {
+      "name": "pr_preflight_check",
+      "description": "Compare a proposed change against the cache; makes no network calls",
+      "access": "read",
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "occurs": "?",
+          "description": "Title of the proposed PR or bug report"
+        },
+        {
+          "name": "bodyFile",
+          "type": "string",
+          "occurs": "?",
+          "description": "File holding the proposed PR body or bug report; - reads stdin"
+        },
+        {
+          "name": "diff",
+          "type": "string",
+          "occurs": "?",
+          "description": "Unified diff of the proposed change (git diff output); - reads stdin"
+        },
+        {
+          "name": "path",
+          "type": "string[]",
+          "occurs": "*",
+          "description": "Touched location when no diff exists yet: PATH or PATH:START-END (base-branch lines)"
+        },
+        {
+          "name": "issue",
+          "type": "number[]",
+          "occurs": "*",
+          "description": "Issue number the change fixes; excluded from candidates, matched against PR references"
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "occurs": "?",
+          "description": "Lexical similarity (0-1) at which a candidate becomes a potential duplicate"
+        },
+        {
+          "name": "top",
+          "type": "number",
+          "occurs": "?",
+          "description": "Maximum candidates to report, strongest first"
+        },
+        {
+          "name": "maxAgeHours",
+          "type": "number",
+          "occurs": "?",
+          "description": "Warn when the cache is older than this many hours"
+        },
+        {
+          "name": "semantic",
+          "type": "string",
+          "occurs": "?",
+          "description": "Semantic (embedding/LLM) backend; none is built yet, so only off is accepted"
+        },
+        {
+          "name": "cacheDir",
+          "type": "string",
+          "occurs": "?",
+          "description": "Cache root (default: $LMPROBE_PREFLIGHT_DIR, else the XDG cache under lmprobe/pr-preflight)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "occurs": "1",
+          "positional": true,
+          "description": "Repository as owner/repo or a github.com URL"
+        }
+      ],
+      "return_type": "Json",
+      "host_function": "probe_pr_preflight_check",
+      "dangerous": false
+    },
+    {
+      "name": "pr_preflight_lock",
+      "description": "Mark a repository as locked by a submitted PR; check reports locked until it resolves",
+      "access": "read",
+      "params": [
+        {
+          "name": "pr",
+          "type": "string",
+          "occurs": "1",
+          "description": "URL of the submitted pull request that holds the lock"
+        },
+        {
+          "name": "cacheDir",
+          "type": "string",
+          "occurs": "?",
+          "description": "Cache root (default: $LMPROBE_PREFLIGHT_DIR, else the XDG cache under lmprobe/pr-preflight)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "occurs": "1",
+          "positional": true,
+          "description": "Repository as owner/repo or a github.com URL"
+        }
+      ],
+      "return_type": "Json",
+      "host_function": "probe_pr_preflight_lock",
+      "dangerous": false
+    },
+    {
+      "name": "pr_preflight_unlock",
+      "description": "Remove a repository lock by hand",
+      "access": "read",
+      "params": [
+        {
+          "name": "cacheDir",
+          "type": "string",
+          "occurs": "?",
+          "description": "Cache root (default: $LMPROBE_PREFLIGHT_DIR, else the XDG cache under lmprobe/pr-preflight)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "occurs": "1",
+          "positional": true,
+          "description": "Repository as owner/repo or a github.com URL"
+        }
+      ],
+      "return_type": "Json",
+      "host_function": "probe_pr_preflight_unlock",
+      "dangerous": false
+    },
+    {
+      "name": "pr_preflight_status",
+      "description": "Show cache age, item counts and lock state for one or all cached repositories",
+      "access": "read",
+      "params": [
+        {
+          "name": "cacheDir",
+          "type": "string",
+          "occurs": "?",
+          "description": "Cache root (default: $LMPROBE_PREFLIGHT_DIR, else the XDG cache under lmprobe/pr-preflight)"
+        },
+        {
+          "name": "repo",
+          "type": "string",
+          "occurs": "?",
+          "positional": true,
+          "description": "Repository as owner/repo or a github.com URL; omit to list every cached repository"
+        }
+      ],
+      "return_type": "Json",
+      "host_function": "probe_pr_preflight_status",
+      "dangerous": false
+    },
+    {
       "name": "edit_preview",
       "description": "Preview text replacements and line edits (writes nothing)",
       "access": "read",

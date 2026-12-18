@@ -386,6 +386,46 @@
         "returns": "string"
       }
     ],
+    "probe_pr_preflight_check": [
+      {
+        "params": [
+          "string"
+        ],
+        "returns": "string"
+      }
+    ],
+    "probe_pr_preflight_lock": [
+      {
+        "params": [
+          "string"
+        ],
+        "returns": "string"
+      }
+    ],
+    "probe_pr_preflight_status": [
+      {
+        "params": [
+          "string"
+        ],
+        "returns": "string"
+      }
+    ],
+    "probe_pr_preflight_sync": [
+      {
+        "params": [
+          "string"
+        ],
+        "returns": "string"
+      }
+    ],
+    "probe_pr_preflight_unlock": [
+      {
+        "params": [
+          "string"
+        ],
+        "returns": "string"
+      }
+    ],
     "probe_pr_triage": [
       {
         "params": [
