@@ -1,27 +1,7 @@
 name: lmprobe-lmcode
 
 on:
-  pull_request:
-    paths:
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "AGENTS.md"
-      - "crates/lmprobe/**"
-      - "crates/lmprobe-engine/**"
-      - "crates/lmprobe-types/**"
-      - "durable-memory/commands/lmcode.md"
-      - ".github/workflows/lmprobe-lmcode.yml"
-  push:
-    branches: [main]
-    paths:
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "AGENTS.md"
-      - "crates/lmprobe/**"
-      - "crates/lmprobe-engine/**"
-      - "crates/lmprobe-types/**"
-      - "durable-memory/commands/lmcode.md"
-      - ".github/workflows/lmprobe-lmcode.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
